@@ -3,7 +3,7 @@ const CONTACT={
  phone:'0993805022',      // ผู้ประสานงาน
  pagePhone:'0890612829',  // เบอร์เพจศิลปศึกษา
  facebook:'https://www.facebook.com/ArtEdCMRU/',
- line:''                  // ลิงก์ LINE เช่น https://line.me/ti/p/xxxx
+ line:'pi.xyan'           // LINE ID ผู้ประสานงาน
 }
 const $=s=>document.querySelector(s), dialog=$('dialog'),body=$('#body')
 const labels={unknown:'รอยืนยัน',available:'พร้อมขาย',held:'จองแล้ว',sold:'ขายแล้ว'}
@@ -14,7 +14,7 @@ const tag=a=>`<div class="row"><small>${code(a)}</small><span class="badge ${a.s
 const tel=n=>n.replace(/(\d{3})(\d{3})(\d{4})/,'$1-$2-$3')
 const contact=()=>`<div class="contact">`+[
  CONTACT.phone&&`<a class="primary" href="tel:${CONTACT.phone}">โทรผู้ประสานงาน<span>${tel(CONTACT.phone)}</span></a>`,
- CONTACT.line&&`<a class="line" href="${esc(CONTACT.line)}" target="_blank" rel="noopener">LINE<span>ผู้ประสานงาน</span></a>`,
+ CONTACT.line&&`<a class="line" href="https://line.me/ti/p/~${encodeURIComponent(CONTACT.line)}" target="_blank" rel="noopener">LINE ผู้ประสานงาน<span>ID: ${esc(CONTACT.line)}</span></a>`,
  CONTACT.facebook&&`<a class="fb" href="${esc(CONTACT.facebook)}" target="_blank" rel="noopener">Facebook<span>ศิลปศึกษา Art Education CMRU</span></a>`,
  CONTACT.pagePhone&&`<a class="alt" href="tel:${CONTACT.pagePhone}">โทรเพจศิลปศึกษา<span>${tel(CONTACT.pagePhone)}</span></a>`
 ].filter(Boolean).join('')+`</div>`
