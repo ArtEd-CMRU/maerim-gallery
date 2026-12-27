@@ -12,7 +12,7 @@ const tag=a=>`<div class="row"><small>${code(a)}</small><span class="badge ${a.s
 const tel=n=>n.replace(/(\d{3})(\d{3})(\d{4})/,'$1-$2-$3')
 const contact=()=>`<div class="contact">`+[
  CONTACT.phone&&`<a class="primary" href="tel:${CONTACT.phone}">โทรผู้ประสานงาน<span>${tel(CONTACT.phone)}</span></a>`,
- CONTACT.line&&`<a class="line" href="https://line.me/ti/p/~${encodeURIComponent(CONTACT.line)}" target="_blank" rel="noopener">ทัก LINE จองผลงาน<span>แอดมิน · ID: ${esc(CONTACT.line)}</span></a>`
+ CONTACT.line&&`<a class="line" href="https://line.me/ti/p/~${encodeURIComponent(CONTACT.line)}" target="_blank" rel="noopener">LINE จองผลงาน</a>`
 ].filter(Boolean).join('')+`</div>`
 // แก้สระ เเ ที่พิมพ์เป็น เ สองตัว และเติมหน่วยที่ขาด
 const clean=a=>({...a,title:a.title.replaceAll('เเ','แ'),size:/[a-zก-๙]/i.test(a.size)?a.size:a.size+' cm.'})
