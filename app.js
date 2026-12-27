@@ -7,7 +7,7 @@ const $=s=>document.querySelector(s), dialog=$('dialog'),body=$('#body')
 const labels={unknown:'รอยืนยัน',available:'พร้อมขาย',held:'จองแล้ว',sold:'ขายแล้ว'}
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const code=a=>'A'+String(a.id).padStart(3,'0'), price=a=>a.price.toLocaleString('th-TH')+' บาท'
-const photo=a=>`<div class="frame"><img loading="lazy" src="./art/${a.id}.png" alt="${esc(a.title)}"></div>`
+const photo=a=>`<div class="frame"><img loading="lazy" src="./art/${a.id}.jpg" alt="${esc(a.title)}"></div>`
 const tag=a=>`<div class="row"><small>${code(a)}</small><span class="badge ${a.status}">${labels[a.status]}</span></div>`
 const tel=n=>n.replace(/(\d{3})(\d{3})(\d{4})/,'$1-$2-$3')
 const contact=()=>`<div class="contact">`+[
