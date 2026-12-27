@@ -4,15 +4,15 @@ const CONTACT={
  line:'pi.xyan'           // LINE ID แอดมิน
 }
 const $=s=>document.querySelector(s), dialog=$('dialog'),body=$('#body')
-const labels={unknown:'รอยืนยัน',available:'พร้อมขาย',held:'จองแล้ว',sold:'ขายแล้ว'}
+const labels={unknown:'รอยืนยัน',available:'ยังอยู่',held:'จองแล้ว',sold:'ขายแล้ว'}
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const code=a=>'A'+String(a.id).padStart(3,'0'), price=a=>a.price.toLocaleString('th-TH')+' บาท'
 const photo=a=>`<div class="frame"><img loading="lazy" src="./art/${a.id}.jpg" alt="${esc(a.title)}"></div>`
-const tag=a=>`<div class="row"><small>${code(a)}</small><span class="badge ${a.status}">${labels[a.status]}</span></div>`
+const tag=a=>`<div class="row"><small>${code(a)}</small><span class="badge ${a.status}"><i class="dot"></i>${labels[a.status]}</span></div>`
 const tel=n=>n.replace(/(\d{3})(\d{3})(\d{4})/,'$1-$2-$3')
 const contact=()=>`<div class="contact">`+[
  CONTACT.phone&&`<a class="primary" href="tel:${CONTACT.phone}">โทรผู้ประสานงาน<span>${tel(CONTACT.phone)}</span></a>`,
- CONTACT.line&&`<a class="line" href="https://line.me/ti/p/~${encodeURIComponent(CONTACT.line)}" target="_blank" rel="noopener">LINE แอดมิน<span>ID: ${esc(CONTACT.line)}</span></a>`
+ CONTACT.line&&`<a class="line" href="https://line.me/ti/p/~${encodeURIComponent(CONTACT.line)}" target="_blank" rel="noopener">ทัก LINE จองผลงาน<span>แอดมิน · ID: ${esc(CONTACT.line)}</span></a>`
 ].filter(Boolean).join('')+`</div>`
 // แก้สระ เเ ที่พิมพ์เป็น เ สองตัว และเติมหน่วยที่ขาด
 const clean=a=>({...a,title:a.title.replaceAll('เเ','แ'),size:/[a-zก-๙]/i.test(a.size)?a.size:a.size+' cm.'})
@@ -22,7 +22,7 @@ let items=[],filter='',current=0,seq=0
 function render(){
  const q=$('#query').value.trim().toLowerCase()
  const list=items.filter(a=>[a.title,a.artist,a.medium,code(a)].join(' ').toLowerCase().includes(q))
- $('#filters').innerHTML=Object.entries({'':'ทั้งหมด',...labels}).map(([v,l])=>`<button data-filter="${v}" class="${filter===v?'active':''}">${l} · ${list.filter(a=>!v||a.status===v).length}</button>`).join('')
+ $('#filters').innerHTML=Object.entries({'':'ทั้งหมด',...labels}).map(([v,l])=>`<button data-filter="${v}" class="${v} ${filter===v?'active':''}">${v?'<i class="dot"></i>':''}${l} · ${list.filter(a=>!v||a.status===v).length}</button>`).join('')
  const result=list.filter(a=>!filter||a.status===filter)
  const sort=$('#sort').value
  if(sort!=='id') result.sort((a,b)=>(a.price-b.price)*(sort==='low'?1:-1))
@@ -60,7 +60,7 @@ function detail(id){
  current=id
  history.replaceState(null,'','#A'+String(id).padStart(3,'0'))
  const a=items.find(x=>x.id===id)
- return modal(`${photo(a)}${tag(a)}<h2>${esc(a.title)}</h2>${esc(a.artist)}<p>เทคนิค · ${esc(a.medium)}<br>ขนาด · ${esc(a.size)}</p><h2 class="money">${price(a)}</h2>${a.status==='sold'?'<p>ผลงานชิ้นนี้ขายแล้ว</p>':`<p>สนใจผลงาน แจ้งรหัส <b>${code(a)}</b> กับเจ้าหน้าที่ในงาน หรือติดต่อ</p>${contact()}`}`)
+ return modal(`${photo(a)}${tag(a)}<h2>${esc(a.title)}</h2>${esc(a.artist)}<p>เทคนิค · ${esc(a.medium)}<br>ขนาด · ${esc(a.size)}</p><h2 class="money">${price(a)}</h2>${a.status==='sold'?'<p>ผลงานชิ้นนี้ขายแล้ว</p>':`<p>${a.status==='held'?`ผลงานชิ้นนี้มีผู้จองแล้ว สอบถามเพิ่มเติมได้ที่เจ้าหน้าที่ โดยแจ้งรหัส <b>${code(a)}</b>`:`สนใจภาพนี้ ทัก LINE หรือโทรแจ้งรหัส <b>${code(a)}</b> เพื่อติดต่อจองกับเจ้าหน้าที่`}</p>${contact()}`}`)
 
 }
 $('#grid').onclick=e=>{const b=e.target.closest('button');if(b)detail(+b.dataset.id)}
