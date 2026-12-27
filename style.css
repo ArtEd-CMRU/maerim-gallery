@@ -46,3 +46,7 @@ nav #manage:not([hidden]){display:inline-block}
 }
 header,header .brand b,#hero{font-family:"Noto Sans Thai","Leelawadee UI",Tahoma,sans-serif}
 #hero h1{line-height:1.27;letter-spacing:-.025em}
+
+#buy{width:min(1200px,92%);margin:12px auto 52px;padding:clamp(22px,4vw,44px);border-radius:26px;background:#f2efe8;scroll-margin:10px}#buy ol{margin:14px 0 20px;padding-left:22px}#buy li{margin:4px 0}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.contact a{padding:11px 16px;border-radius:12px;font-weight:700;line-height:1.4;color:white}.contact a:hover{color:white;filter:brightness(.9)}.contact span{display:block;font-weight:400;font-size:14px}.contact .fb{background:#1558b8}.contact .line{background:#067a3c}.contact .alt,.contact .alt:hover{background:white;color:#152f32;border:1px solid #d3dbd6}
+@media(max-width:700px){nav>a.keep{display:inline!important}}
