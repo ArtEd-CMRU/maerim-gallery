@@ -55,3 +55,4 @@ footer .fb,footer .fb:hover{display:inline-block;margin-top:16px;padding:11px 18
 #filters button:not(.active){color:#152f32;background:#eeeee9}.badge{white-space:nowrap}.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 6px}.legend span{background:none;color:inherit}#buy .note{margin:0 0 18px;font-size:14px;color:#526665}
 .contact .line{display:flex;align-items:center;justify-content:center;min-height:68px;font-size:24px;text-align:center}
 .cta{display:flex;flex-wrap:wrap;gap:10px}.map{display:inline-flex;align-items:center;gap:6px;padding:11px 18px;border-radius:12px;border:1px solid #b9c6c0;background:white;font-weight:bold}
+.contact .primary{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:84px;font-size:22px;text-align:center}.contact .primary span{font-size:21px;font-weight:600;letter-spacing:.5px}
