@@ -54,3 +54,4 @@ footer .fb,footer .fb:hover{display:inline-block;margin-top:16px;padding:11px 18
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:#9a948b;vertical-align:baseline}.available .dot{background:#12a150;box-shadow:0 0 0 3px #12a15033}.held .dot{background:#f0a000;box-shadow:0 0 0 3px #f0a00033}.sold .dot{background:#d92d3a;box-shadow:0 0 0 3px #d92d3a33}
 #filters button:not(.active){color:#152f32;background:#eeeee9}.badge{white-space:nowrap}.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 6px}.legend span{background:none;color:inherit}#buy .note{margin:0 0 18px;font-size:14px;color:#526665}
 .contact .line{display:flex;align-items:center;justify-content:center;min-height:68px;font-size:24px;text-align:center}
+.cta{display:flex;flex-wrap:wrap;gap:10px}.map{display:inline-flex;align-items:center;gap:6px;padding:11px 18px;border-radius:12px;border:1px solid #b9c6c0;background:white;font-weight:bold}
