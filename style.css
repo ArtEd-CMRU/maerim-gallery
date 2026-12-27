@@ -56,3 +56,4 @@ footer .fb,footer .fb:hover{display:inline-block;margin-top:16px;padding:11px 18
 .contact .line{display:flex;align-items:center;justify-content:center;min-height:68px;font-size:24px;text-align:center}
 .cta{display:flex;flex-wrap:wrap;gap:10px}.map{display:inline-flex;align-items:center;gap:6px;padding:11px 18px;border-radius:12px;border:1px solid #b9c6c0;background:white;font-weight:bold}
 .contact .primary{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:84px;font-size:22px;text-align:center}.contact .primary span{font-size:21px;font-weight:600;letter-spacing:.5px}
+footer .admin{display:inline-block;margin-top:22px;padding:7px 14px;border:1px solid #ffffff55;border-radius:10px;font-size:13px;color:#dfe8e5}footer .admin:hover{color:white;border-color:white}
