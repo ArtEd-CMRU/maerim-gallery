@@ -83,3 +83,9 @@ html:has(#viewer[open]){overflow:hidden}
 .intro strong{display:block;white-space:nowrap;line-height:1.4;font-size:clamp(16px,1.7vw,22px)}@media(max-width:700px){.intro strong{font-size:clamp(15px,5vw,17px)}}
 #poster{width:100%;height:auto;min-height:0;aspect-ratio:904/656}#poster img{object-position:50% 23.8%}#poster span{top:12px;right:12px;bottom:auto}
 @media(max-width:700px){#poster span{top:8px;right:8px;padding:3px 10px;font-size:12px}}
+.badge,.card .badge{display:inline-flex;align-items:center;justify-content:center;font-size:17px;font-weight:700;line-height:1.4;padding:5px 14px;border-radius:20px}.dot{flex:none;width:15px;height:15px;margin-right:9px}
+#filters button{display:inline-flex;align-items:center;white-space:pre;font-size:16px;font-weight:600;padding:8px 14px}
+.legend{font-size:17px;font-weight:600;gap:10px 20px}.legend span{display:inline-flex;align-items:center}
+#body .badge{font-size:19px;padding:6px 16px}#body .dot{width:17px;height:17px}
+@media(max-width:700px){.card .badge{flex:1 0 100%;padding:6px 4px}}
+@media(max-width:340px){.card .badge{font-size:16px}.card .dot{margin-right:7px}}
