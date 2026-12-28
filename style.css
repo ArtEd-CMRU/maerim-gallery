@@ -48,7 +48,7 @@ header,header .brand b,#hero{font-family:"Noto Sans Thai","Leelawadee UI",Tahoma
 #hero h1{line-height:1.27;letter-spacing:-.025em}
 
 #buy{width:min(1200px,92%);margin:12px auto 52px;padding:clamp(22px,4vw,44px);border-radius:26px;background:#f2efe8;scroll-margin:10px}#buy ol{margin:14px 0 20px;padding-left:22px}#buy li{margin:4px 0}
-.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.contact a{padding:11px 16px;border-radius:12px;font-weight:700;line-height:1.4;color:white}.contact a:hover{color:white;filter:brightness(.9)}.contact span{display:block;font-weight:400;font-size:14px}.contact .line{background:#07853f}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.contact a,.contact a span{font-family:"Noto Sans Thai",sans-serif}.contact a{padding:11px 16px;border-radius:12px;font-weight:700;line-height:1.4;color:white}.contact a:hover{color:white;filter:brightness(.9)}.contact span{display:block;font-weight:400;font-size:14px}.contact .line{background:#07853f}
 @media(max-width:700px){nav>a.keep{display:inline!important}}
 footer .fb,footer .fb:hover{display:inline-block;margin-top:16px;padding:11px 18px;border-radius:12px;background:#1558b8;color:white;font-weight:700}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:#9a948b;vertical-align:baseline}.available .dot{background:#12a150;box-shadow:0 0 0 3px #12a15033}.held .dot{background:#f0a000;box-shadow:0 0 0 3px #f0a00033}.sold .dot{background:#d92d3a;box-shadow:0 0 0 3px #d92d3a33}
