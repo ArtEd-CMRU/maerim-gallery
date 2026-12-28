@@ -80,3 +80,4 @@ html:has(#viewer[open]){overflow:hidden}
 #exit-viewer{position:absolute;z-index:1;top:calc(12px + env(safe-area-inset-top));right:calc(14px + env(safe-area-inset-right));height:46px;padding:0 18px 0 14px;background:white;color:#102e2e;font-size:17px;font-weight:600;box-shadow:0 2px 12px #0005}
 #exit-viewer span{font:28px/1 Arial}
 #exit-viewer:focus-visible,.expand:focus-visible{outline:3px solid #14bfb0;outline-offset:3px}
+.intro strong{display:block;white-space:nowrap;line-height:1.4;font-size:clamp(16px,1.7vw,22px)}@media(max-width:700px){.intro strong{font-size:clamp(15px,5vw,17px)}}
