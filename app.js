@@ -56,11 +56,30 @@ onhashchange=openLinked
 $('#contacts').innerHTML=contact()
 $('#poster').onclick=()=>modal('<img src="./poster.jpg" alt="โปสเตอร์ครูศิลปะ สร้างสรรค์ศิลป์">')
 $('#event').onclick=()=>modal(`<h2>ครูศิลปะ สร้างสรรค์ศิลป์</h2><p>28 ธันวาคม 2569 – 5 มกราคม 2570<br>โลตัส สาขาแม่ริม ห้องกิจกรรม ชั้น 3 ตึก A</p><strong>พิธีเปิดนิทรรศการ</strong><p>29 ธันวาคม 2569 เวลา 18:00 น. เป็นต้นไป</p><strong>เวิร์กช็อป 29 ธันวาคม และ 5 มกราคม</strong><p>ปั้นสุข สนุกคิดศิลป์ · แสตมป์สนุก สุขสร้างสรรค์ · วาดภาพการ์ตูน ภาพเหมือน</p><p>จัดโดยสาขาวิชาศิลปศึกษา คณะครุศาสตร์ ร่วมกับคณะมนุษยศาสตร์และสังคมศาสตร์ มหาวิทยาลัยราชภัฏเชียงใหม่ และศูนย์การค้าโลตัส สาขาแม่ริม</p><img src="./poster.jpg" alt="โปสเตอร์งาน">`)
+const viewer=$('#viewer'), largeArt=$('#large-art')
+function preview(a){
+ return `<button type="button" class="frame expand" aria-label="ขยายภาพ ${esc(a.title)} เต็มจอ" aria-haspopup="dialog">
+ <img src="./art/${a.id}.jpg" alt="${esc(a.title)}">
+ <span><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 7V2h5m6 0h5v5m0 6v5h-5m-6 0H2v-5"/></svg>เต็มจอ</span></button>`
+}
+body.addEventListener('click',e=>{
+ const trigger=e.target.closest('.expand')
+ if(!trigger||viewer.open)return
+ const pic=trigger.querySelector('img')
+ largeArt.alt=pic.alt
+ largeArt.src=pic.src
+ viewer.showModal()
+})
+$('#exit-viewer').onclick=()=>viewer.close()
+viewer.onclose=()=>{
+ largeArt.removeAttribute('src')
+ if(dialog.open)body.querySelector('.expand')?.focus({preventScroll:true})
+}
 function detail(id){
  current=id
  history.replaceState(null,'','#A'+String(id).padStart(3,'0'))
  const a=items.find(x=>x.id===id)
- return modal(`${photo(a)}${tag(a)}<h2>${esc(a.title)}</h2>${esc(a.artist)}<p>เทคนิค · ${esc(a.medium)}<br>ขนาด · ${esc(a.size)}</p><h2 class="money">${price(a)}</h2>${a.status==='sold'?'<p>ผลงานชิ้นนี้ขายแล้ว</p>':`<p>${a.status==='held'?`ผลงานชิ้นนี้มีผู้จองแล้ว สอบถามเพิ่มเติมได้ที่เจ้าหน้าที่ โดยแจ้งรหัส <b>${code(a)}</b>`:`สนใจภาพนี้ ทัก LINE หรือโทรแจ้งรหัส <b>${code(a)}</b> เพื่อติดต่อจองกับเจ้าหน้าที่`}</p>${contact()}`}`)
+ return modal(`${preview(a)}${tag(a)}<h2>${esc(a.title)}</h2>${esc(a.artist)}<p>เทคนิค · ${esc(a.medium)}<br>ขนาด · ${esc(a.size)}</p><h2 class="money">${price(a)}</h2>${a.status==='sold'?'<p>ผลงานชิ้นนี้ขายแล้ว</p>':`<p>${a.status==='held'?`ผลงานชิ้นนี้มีผู้จองแล้ว สอบถามเพิ่มเติมได้ที่เจ้าหน้าที่ โดยแจ้งรหัส <b>${code(a)}</b>`:`สนใจภาพนี้ ทัก LINE หรือโทรแจ้งรหัส <b>${code(a)}</b> เพื่อติดต่อจองกับเจ้าหน้าที่`}</p>${contact()}`}`)
 
 }
 $('#grid').onclick=e=>{const b=e.target.closest('button');if(b)detail(+b.dataset.id)}
