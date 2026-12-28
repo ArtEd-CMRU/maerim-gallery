@@ -81,3 +81,5 @@ html:has(#viewer[open]){overflow:hidden}
 #exit-viewer span{font:28px/1 Arial}
 #exit-viewer:focus-visible,.expand:focus-visible{outline:3px solid #14bfb0;outline-offset:3px}
 .intro strong{display:block;white-space:nowrap;line-height:1.4;font-size:clamp(16px,1.7vw,22px)}@media(max-width:700px){.intro strong{font-size:clamp(15px,5vw,17px)}}
+#poster{width:100%;height:auto;min-height:0;aspect-ratio:904/656}#poster img{object-position:50% 23.8%}#poster span{top:12px;right:12px;bottom:auto}
+@media(max-width:700px){#poster span{top:8px;right:8px;padding:3px 10px;font-size:12px}}
