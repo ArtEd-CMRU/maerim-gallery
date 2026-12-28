@@ -4,7 +4,7 @@ const CONTACT={
  line:'pi.xyan'           // LINE ID แอดมิน
 }
 const $=s=>document.querySelector(s), dialog=$('dialog'),body=$('#body')
-const labels={unknown:'รอยืนยัน',available:'ยังอยู่',held:'จองแล้ว',sold:'ขายแล้ว'}
+const labels={available:'พร้อมจำหน่าย',held:'จองแล้ว',sold:'ขายแล้ว',unknown:'รอยืนยัน'}
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const code=a=>'A'+String(a.id).padStart(3,'0'), price=a=>a.price.toLocaleString('th-TH')+' บาท'
 const photo=a=>`<div class="frame"><img loading="lazy" src="./art/${a.id}.jpg" alt="${esc(a.title)}"></div>`
